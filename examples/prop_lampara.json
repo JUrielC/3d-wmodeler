@@ -1,0 +1,123 @@
+{
+  "id": "lampara_colgante",
+  "name": "Lámpara industrial colgante",
+  "type": "prop",
+  "pivot": "none",
+  "triangles": 3000,
+  "notes": "El origen es el punto donde cuelga del techo; la lámpara cuelga hacia -Y.",
+  "materials": {
+    "pantalla": {
+      "color": "#3d5446",
+      "roughness": 0.45,
+      "metalness": 0.6,
+      "variation": 0.08,
+      "grime": 0.6
+    },
+    "interior": {
+      "color": "#d8d4c8",
+      "roughness": 0.6
+    },
+    "foco": {
+      "color": "#fff3d6",
+      "roughness": 0.2,
+      "emissive": "#ffd9a0",
+      "emissiveStrength": 4
+    },
+    "cable": {
+      "color": "#151515",
+      "roughness": 0.6
+    },
+    "metal": {
+      "color": "#6b6964",
+      "roughness": 0.35,
+      "metalness": 0.9
+    }
+  },
+  "parts": [
+    {
+      "name": "cable",
+      "shape": "cylinder",
+      "radius": 0.005,
+      "height": 0.5,
+      "pos": [
+        0,
+        -0.25,
+        0
+      ],
+      "material": "cable"
+    },
+    {
+      "name": "casquillo",
+      "shape": "cylinder",
+      "radius": 0.028,
+      "height": 0.07,
+      "round": 0.006,
+      "pos": [
+        0,
+        -0.53,
+        0
+      ],
+      "material": "metal",
+      "blend": 0.004
+    },
+    {
+      "name": "pantalla",
+      "shape": "lathe",
+      "smooth": true,
+      "material": "pantalla",
+      "pos": [
+        0,
+        -0.56,
+        0
+      ],
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.06,
+          -0.03
+        ],
+        [
+          0.13,
+          -0.1
+        ],
+        [
+          0.19,
+          -0.17
+        ],
+        [
+          0.21,
+          -0.19
+        ]
+      ],
+      "thickness": 0.008
+    },
+    {
+      "name": "borde",
+      "shape": "torus",
+      "major": 0.208,
+      "minor": 0.006,
+      "pos": [
+        0,
+        -0.748,
+        0
+      ],
+      "material": "pantalla",
+      "blend": 0.003
+    },
+    {
+      "name": "foco",
+      "shape": "sphere",
+      "radius": 0.045,
+      "pos": [
+        0,
+        -0.66,
+        0
+      ],
+      "material": "foco",
+      "group": "luz"
+    }
+  ]
+}

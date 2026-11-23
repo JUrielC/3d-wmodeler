@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+pyfqmr>=0.2
+xatlas>=0.0.9
+pillow>=10.0
+trimesh>=4.0

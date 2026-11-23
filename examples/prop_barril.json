@@ -1,0 +1,24 @@
+{
+  "id": "barril_metalico",
+  "name": "Barril metálico",
+  "type": "prop",
+  "triangles": 5000,
+  "expect": { "height": 0.88 },
+  "materials": {
+    "pintura": { "color": "#3f5a46", "roughness": 0.55, "metalness": 0.35, "variation": 0.12, "grime": 0.6 },
+    "aro": { "color": "#4a5a4c", "roughness": 0.45, "metalness": 0.5, "variation": 0.1, "grime": 0.8 },
+    "interior": { "color": "#2a2622", "roughness": 0.8, "metalness": 0.3, "variation": 0.15 },
+    "tapon": { "color": "#9a8f7c", "roughness": 0.4, "metalness": 0.8, "variation": 0.05 }
+  },
+  "parts": [
+    { "name": "cuerpo", "shape": "lathe", "smooth": true, "material": "pintura",
+      "profile": [[0.27, 0.0], [0.285, 0.02], [0.29, 0.22], [0.30, 0.44], [0.29, 0.66], [0.285, 0.86], [0.27, 0.88]],
+      "noise": { "amp": 0.002, "scale": 6 } },
+    { "name": "aro_inferior", "shape": "torus", "major": 0.292, "minor": 0.012, "pos": [0, 0.29, 0], "material": "aro", "blend": 0.006 },
+    { "name": "aro_superior", "shape": "torus", "major": 0.292, "minor": 0.012, "pos": [0, 0.59, 0], "material": "aro", "blend": 0.006 },
+    { "name": "borde_superior", "shape": "torus", "major": 0.272, "minor": 0.014, "pos": [0, 0.872, 0], "material": "aro", "blend": 0.004 },
+    { "name": "tapa_hundida", "shape": "cylinder", "radius": 0.255, "height": 0.04, "round": 0.008, "pos": [0, 0.885, 0],
+      "op": "subtract", "blend": 0.004, "material": "interior" },
+    { "name": "tapon", "shape": "cylinder", "radius": 0.035, "height": 0.03, "round": 0.006, "pos": [0.15, 0.868, 0.05], "material": "tapon" }
+  ]
+}

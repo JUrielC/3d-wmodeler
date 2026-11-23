@@ -1,0 +1,23 @@
+{
+  "id": "civil_mujer",
+  "name": "Civil (mujer)",
+  "type": "humanoid",
+  "triangles": 16000,
+  "humanoid": {
+    "height": 1.66,
+    "sex": "female",
+    "build": "slim",
+    "skin": "#d2a184",
+    "face": { "eyeColor": "#5a3a22", "lips": 1.1, "nose": 0.85 },
+    "hair": { "style": "long", "color": "#3b2416" },
+    "outfit": {
+      "top": { "type": "tshirt", "color": "#a8443c" },
+      "bottom": { "type": "pants", "color": "#3b5476" },
+      "shoes": { "type": "sneakers", "color": "#dcdad4", "sole": "#ecebe6" },
+      "belt": false
+    }
+  },
+  "materials": {
+    "bottom": { "variation": 0.12, "noiseScale": 25 }
+  }
+}

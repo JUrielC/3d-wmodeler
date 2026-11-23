@@ -1,0 +1,203 @@
+{
+  "id": "soldado_enemigo",
+  "name": "Soldado enemigo",
+  "type": "humanoid",
+  "triangles": 18000,
+  "humanoid": {
+    "height": 1.8,
+    "sex": "male",
+    "build": "athletic",
+    "skin": "#b8876a",
+    "face": {
+      "jaw": 1.1,
+      "brow": 1.2,
+      "eyeColor": "#3b2a1c"
+    },
+    "hair": {
+      "style": "buzz",
+      "color": "#231a14"
+    },
+    "beard": "none",
+    "outfit": {
+      "top": {
+        "type": "longsleeve",
+        "color": "#4b5240"
+      },
+      "bottom": {
+        "type": "pants",
+        "color": "#474d3c"
+      },
+      "shoes": {
+        "type": "boots",
+        "color": "#2a241e"
+      },
+      "gloves": {
+        "color": "#22211f"
+      },
+      "belt": {
+        "color": "#2b2a24"
+      }
+    }
+  },
+  "materials": {
+    "top": {
+      "pattern": {
+        "type": "camo",
+        "color2": "#3a4031",
+        "color3": "#5e6450",
+        "scale": 1.2
+      }
+    },
+    "bottom": {
+      "pattern": {
+        "type": "camo",
+        "color2": "#383d2f",
+        "color3": "#5a5f4b",
+        "scale": 1.2
+      }
+    },
+    "chaleco": {
+      "color": "#3e4334",
+      "roughness": 0.8,
+      "variation": 0.08,
+      "grime": 0.6
+    },
+    "casco": {
+      "color": "#4a5040",
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "variation": 0.08,
+      "grime": 0.5
+    },
+    "correa": {
+      "color": "#2a2b25",
+      "roughness": 0.7
+    }
+  },
+  "parts": [
+    {
+      "name": "casco",
+      "shape": "ellipsoid",
+      "radii": [
+        0.103,
+        0.118,
+        0.128
+      ],
+      "bone": "Head",
+      "group": "hair",
+      "pos": [
+        0,
+        0.128,
+        -0.012
+      ],
+      "material": "casco",
+      "shell": 0.012
+    },
+    {
+      "name": "casco_corte",
+      "shape": "box",
+      "size": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "bone": "Head",
+      "pos": [
+        0,
+        0.022,
+        -0.01
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "op": "subtract",
+      "group": "hair"
+    },
+    {
+      "name": "chaleco",
+      "shape": "box",
+      "size": [
+        0.42,
+        0.32,
+        0.3
+      ],
+      "radius": 0.08,
+      "bone": "Spine2",
+      "pos": [
+        0,
+        -0.07,
+        0.01
+      ],
+      "material": "chaleco",
+      "blend": 0.01,
+      "bind": "smooth"
+    },
+    {
+      "name": "bolsa_frontal",
+      "shape": "box",
+      "size": [
+        0.075,
+        0.09,
+        0.045
+      ],
+      "radius": 0.012,
+      "bone": "Spine1",
+      "pos": [
+        -0.085,
+        0.0,
+        0.165
+      ],
+      "material": "chaleco",
+      "array": {
+        "count": 3,
+        "step": [
+          0.085,
+          0,
+          0
+        ]
+      },
+      "blend": 0.004,
+      "bind": "smooth"
+    },
+    {
+      "name": "hombrera_chaleco",
+      "shape": "box",
+      "size": [
+        0.075,
+        0.035,
+        0.22
+      ],
+      "radius": 0.014,
+      "bone": "Spine2",
+      "pos": [
+        0.09,
+        0.12,
+        -0.005
+      ],
+      "mirror": "x",
+      "material": "chaleco",
+      "blend": 0.01,
+      "bind": "smooth"
+    },
+    {
+      "name": "rodillera",
+      "shape": "ellipsoid",
+      "radii": [
+        0.05,
+        0.065,
+        0.03
+      ],
+      "bone": "LeftLeg",
+      "pos": [
+        0,
+        0.005,
+        0.07
+      ],
+      "mirror": "x",
+      "material": "chaleco",
+      "blend": 0.004
+    }
+  ]
+}

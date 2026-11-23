@@ -1,0 +1,4 @@
+work/
+scripts/.venv/
+__pycache__/
+*.pyc

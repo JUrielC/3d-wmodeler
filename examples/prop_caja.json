@@ -1,0 +1,187 @@
+{
+  "id": "caja_madera",
+  "name": "Caja de madera",
+  "type": "prop",
+  "triangles": 9000,
+  "expect": {
+    "height": 0.6
+  },
+  "materials": {
+    "madera": {
+      "color": "#8a6a45",
+      "roughness": 0.85,
+      "variation": 0.18,
+      "noiseScale": 9,
+      "grime": 0.6,
+      "pattern": {
+        "type": "noise",
+        "color2": "#6f5233",
+        "scale": 0.6
+      }
+    },
+    "marco": {
+      "color": "#6e5235",
+      "roughness": 0.85,
+      "variation": 0.15,
+      "noiseScale": 9,
+      "grime": 0.7
+    },
+    "clavo": {
+      "color": "#55524d",
+      "roughness": 0.5,
+      "metalness": 0.8
+    }
+  },
+  "parts": [
+    {
+      "name": "cuerpo",
+      "shape": "box",
+      "size": [
+        0.58,
+        0.58,
+        0.58
+      ],
+      "radius": 0.008,
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "material": "madera"
+    },
+    {
+      "name": "ranuras_tablas",
+      "shape": "box",
+      "size": [
+        0.6,
+        0.006,
+        0.016
+      ],
+      "radius": 0.002,
+      "pos": [
+        0,
+        0.155,
+        0.29
+      ],
+      "array": {
+        "count": 3,
+        "step": [
+          0,
+          0.145,
+          0
+        ]
+      },
+      "radial": {
+        "count": 4,
+        "axis": "y"
+      },
+      "op": "subtract",
+      "blend": 0.002
+    },
+    {
+      "name": "poste",
+      "shape": "box",
+      "size": [
+        0.075,
+        0.6,
+        0.075
+      ],
+      "radius": 0.008,
+      "pos": [
+        0.27,
+        0.3,
+        0.27
+      ],
+      "radial": {
+        "count": 4,
+        "axis": "y"
+      },
+      "material": "marco",
+      "blend": 0.003
+    },
+    {
+      "name": "travesaño_sup",
+      "shape": "box",
+      "size": [
+        0.6,
+        0.075,
+        0.035
+      ],
+      "radius": 0.006,
+      "pos": [
+        0,
+        0.5625,
+        0.295
+      ],
+      "radial": {
+        "count": 4,
+        "axis": "y"
+      },
+      "material": "marco",
+      "blend": 0.003
+    },
+    {
+      "name": "travesaño_inf",
+      "shape": "box",
+      "size": [
+        0.6,
+        0.075,
+        0.035
+      ],
+      "radius": 0.006,
+      "pos": [
+        0,
+        0.0375,
+        0.295
+      ],
+      "radial": {
+        "count": 4,
+        "axis": "y"
+      },
+      "material": "marco",
+      "blend": 0.003
+    },
+    {
+      "name": "diagonal",
+      "shape": "box",
+      "size": [
+        0.66,
+        0.065,
+        0.03
+      ],
+      "radius": 0.006,
+      "pos": [
+        0,
+        0.3,
+        0.296
+      ],
+      "rot": [
+        0,
+        0,
+        42
+      ],
+      "radial": {
+        "count": 4,
+        "axis": "y"
+      },
+      "material": "marco",
+      "blend": 0.003
+    },
+    {
+      "name": "clavos",
+      "shape": "sphere",
+      "radius": 0.007,
+      "pos": [
+        0.27,
+        0.56,
+        0.315
+      ],
+      "radial": {
+        "count": 4,
+        "axis": "y"
+      },
+      "mirror": "x",
+      "material": "clavo"
+    }
+  ]
+}
