@@ -151,6 +151,7 @@ El harness incluye `review_glb.py` para auditar cualquier `.glb` o `.gltf` de fu
 │   └── sdfmodel/             # Motor determinista (SDF, marching cubes, pyfqmr, xatlas, bake, glTF, render)
 ├── examples/                 # Plantillas JSON de referencia (props, arma, humanoides)
 │   └── previews/             # Hojas de revisión de referencia de cada plantilla
+├── docs/                     # Hojas de revisión de muestra usadas en la documentación
 ├── references/
 │   ├── spec.md               # Especificación completa de campos JSON permitidos
 │   ├── guia-modelado.md      # Recetas de formas, presupuestos y criterios de diseño
@@ -171,19 +172,17 @@ Esta skill se utilizó para generar el crupier y elementos de la escena en un ju
 
 ### Evidencia visual
 
-**Crupier en la mesa de Blackjack (Three.js):**
+**Crupier de Blackjack (`humanoid` — 16,914 triángulos, 23 huesos y poses de animación):**
 
-> `[Placeholder]` Insertar captura de pantalla del crupier y elementos generados corriendo en la mesa de Blackjack (por ejemplo, `docs/blackjack_crupier.png`).
+Hoja de revisión generada por `build_model.py` (`--quality final`) para validar silueta, rostro, proporciones y deformaciones del rig (`idle`, `walk`, `run`, `aim`, `death`) antes de exportar a Three.js:
 
-<!--
-![Crupier generado con 3d-wmodeler en la mesa de Blackjack](docs/blackjack_crupier.png)
--->
+![Hoja de revisión del crupier de Blackjack generada por el motor SDF](docs/crupier_preview.jpg)
 
-**Hoja de revisión (`preview.png`) generada por el motor:**
+**Mesa de Blackjack (`prop` — 14,286 triángulos, 2.48 × 0.84 × 1.48 m):**
 
-> `[Placeholder]` Puedes reemplazar la imagen siguiente por una hoja `work/<id>/preview.png` propia (por ejemplo, la del crupier). Como referencia inmediata se muestra la hoja de [`examples/previews/humanoid_soldado.jpg`](examples/previews/humanoid_soldado.jpg):
+Hoja de inspección de 6 vistas con cuadrícula de escala generada con `review_glb.py` a partir del archivo `.glb` desplegado en la escena:
 
-![Hoja de revisión de ejemplo generada por el motor SDF](examples/previews/humanoid_soldado.jpg)
+![Hoja de inspección de la mesa de Blackjack generada con review_glb.py](docs/mesa_blackjack_preview.jpg)
 
 ---
 
