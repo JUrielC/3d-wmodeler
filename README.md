@@ -61,21 +61,26 @@ Clona el repositorio dentro de la carpeta de skills del agente (por ejemplo, `.a
 git clone https://github.com/JUrielC/3d-wmodeler.git .agents/skills/modelador-3d
 ```
 
-### 2. Preparar el entorno Python (una sola vez)
+### 2. Dependencias de Python (sin servidor ni entorno activo)
 
-Requiere Python **3.10 a 3.13**:
+No es necesario levantar ningún servidor ni activar manualmente un entorno virtual para usar la skill: el agente invoca los scripts bajo demanda al compilar o revisar un modelo. Solo necesita Python **3.10 a 3.13** con las librerías de [`scripts/requirements.txt`](scripts/requirements.txt) (`numpy`, `scipy`, `scikit-image`, `pyfqmr`, `xatlas`, `pillow` y `trimesh`).
+
+Puedes dejarlo listo de dos formas:
+
+- **Opción recomendada (entorno aislado, una sola vez):** ejecuta `setup_env.py` —o deja que el propio agente lo ejecute la primera vez siguiendo el Paso 0 de [`SKILL.md`](SKILL.md)— para crear `scripts/.venv` sin modificar el Python del sistema:
 
 ```bash
 cd .agents/skills/modelador-3d/scripts
 python setup_env.py
 ```
 
-Esto crea `scripts/.venv` e instala `numpy`, `scipy`, `scikit-image`, `pyfqmr`, `xatlas`, `pillow` y `trimesh`.
+- **Opción directa (sin `.venv` dedicado):** instala las dependencias en tu Python global o entorno existente y pásale la skill directamente al agente:
 
-En los comandos siguientes, `PY` corresponde al intérprete del entorno creado dentro de `scripts/`:
+```bash
+pip install -r .agents/skills/modelador-3d/scripts/requirements.txt
+```
 
-- **macOS / Linux:** `.venv/bin/python`
-- **Windows:** `.venv\Scripts\python.exe`
+En los comandos manuales siguientes, si usaste `setup_env.py`, reemplaza `python` por el intérprete dentro de `scripts/` (`.venv/bin/python` en macOS/Linux o `.venv\Scripts\python.exe` en Windows).
 
 ### 3. Crear y compilar un modelo
 
