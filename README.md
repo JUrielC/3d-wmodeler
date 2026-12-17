@@ -173,11 +173,11 @@ Esta skill se utilizó para generar el crupier y elementos de la escena en un ju
 
 ### Evidencia visual
 
-**Crupier de Blackjack (`humanoid` — 16,914 triángulos, 23 huesos y poses de animación):**
+**Jugador Estratega (`humanoid` — 16,858 triángulos, 23 huesos y poses de animación):**
 
-Hoja de revisión generada por `build_model.py` (`--quality final`) para validar silueta, rostro, proporciones y deformaciones del rig (`idle`, `walk`, `run`, `aim`, `death`) antes de exportar a Three.js:
+Hoja de revisión generada por `build_model.py` (`--quality final`) para validar silueta, rostro, accesorios acoplados a huesos (lentes), proporciones y deformaciones del rig (`idle`, `walk`, `run`, `aim`, `death`) antes de exportar a Three.js:
 
-![Hoja de revisión del crupier de Blackjack generada por el motor SDF](docs/crupier_preview.jpg)
+![Hoja de revisión del personaje Estratega generada por el motor SDF](docs/estratega_preview.jpg)
 
 **Mesa de Blackjack (`prop` — 14,286 triángulos, 2.48 × 0.84 × 1.48 m):**
 
