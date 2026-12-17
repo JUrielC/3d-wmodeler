@@ -8,10 +8,11 @@ En lugar de pedirle al agente que escriba geometría 3D en código —donde suel
 
 ## El problema que resuelve
 
-Cuando un agente de programación genera escenas 3D en Three.js sin herramientas especializadas, suele recurrir a ensamblar `BoxGeometry`, `CapsuleGeometry`, `SphereGeometry` o `CylinderGeometry`, obteniendo personajes y objetos rígidos con apariencia de cubos.
+Desarrollar un proyecto web 3D sin un diseñador 3D en el equipo —ni experiencia previa en herramientas como Blender— suele obligar a depender de catálogos de modelos de terceros (inconsistentes entre sí o sujetos a licencias) o de servicios externos de pago. Por otro lado, cuando un agente de programación intenta construir escenas en Three.js desde cero sin herramientas especializadas, recurre a ensamblar `BoxGeometry`, `CapsuleGeometry`, `SphereGeometry` o `CylinderGeometry`, obteniendo personajes y objetos rígidos con apariencia de cubos.
 
-`3d-wmodeler` resuelve esto encapsulando la complejidad geométrica fuera del LLM:
+`3d-wmodeler` elimina esa dependencia de modeladores externos y herramientas de esculpido encapsulando la complejidad geométrica fuera del LLM:
 
+- **Autonomía para desarrolladores sin perfil de diseño 3D:** permite producir personajes, muebles y props coherentes directamente desde el flujo de desarrollo, sin Blender, sin depender de assets de terceros y sin APIs externas.
 - **Contrato declarativo:** el agente únicamente describe piezas, medidas en metros, materiales y uniones en JSON, siguiendo un esquema cerrado ([`references/spec.md`](references/spec.md)).
 - **Motor determinista local (`scripts/sdfmodel/`):** evalúa primitivas matemáticas y operaciones booleanas con mezclado suave (*smooth union/subtraction*), extrae una malla continua mediante *Marching Cubes* (`scikit-image`), reduce triángulos al presupuesto objetivo (`pyfqmr`), desenvuelve UVs (`xatlas`), hornea mapas PBR (color, *roughness/metalness*, oclusión ambiental, emisión y patrones procedurales) y empaqueta un `.glb` estándar.
 - **Humanoides listos para animar:** el tipo `"humanoid"` genera anatomía paramétrica, ropa, esqueleto de **23 huesos** (nomenclatura estilo Mixamo sin prefijo) y 5 animaciones procedurales (`idle`, `walk`, `run`, `aim`, `death`), además de admitir accesorios acoplados a huesos específicos (`parts` + `bone`).
